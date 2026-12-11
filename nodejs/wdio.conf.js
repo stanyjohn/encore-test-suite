@@ -1,22 +1,32 @@
 exports.config = {
-  hostname: "hub-cloud.browserstack.com",
-  path: "/wd/hub",
-  user: "YOUR_USERNAME",
-  key: "YOUR_ACCESS_KEY",
+  user: process.env.BROWSERSTACK_USERNAME || "YOUR_USERNAME",
+  key: process.env.BROWSERSTACK_ACCESS_KEY || "YOUR_ACCESS_KEY",
+
+  hostname: "hub.browserstack.com",
+
+  services: [
+    [
+      "browserstack",
+      {
+        buildIdentifier: "${BUILD_NUMBER}",
+        app: "bs://43b9d94ec7d4595a463a8168c3520507b1f2e45f",
+      },
+    ],
+  ],
 
   specs: ["./test/specs/**/*.js"],
   maxInstances: 1,
 
   capabilities: [
     {
-      platformName: "Android",
-      "appium:app": "YOUR_APP_ID",
-      "appium:deviceName": "YOUR_DEVICE_NAME",
-      "appium:platformVersion": "YOUR_PLATFORM_VERSION",
       "bstack:options": {
+        deviceName: "Samsung Galaxy S23",
+        osVersion: "13.0",
         projectName: "Encore Hackathon",
         buildName: "Encore Hackathon",
-        sessionName: "Smoke test",
+        sessionName: "Encore tests",
+        debug: true,
+        networkLogs: true,
       },
     },
   ],
@@ -24,5 +34,5 @@ exports.config = {
   logLevel: "info",
   framework: "mocha",
   reporters: ["spec"],
-  mochaOpts: { ui: "bdd", timeout: 60000 },
+  mochaOpts: { ui: "bdd", timeout: 120000 },
 };
